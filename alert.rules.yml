@@ -1,0 +1,22 @@
+# alert.rules.yml
+
+groups:
+  - name: application-alerts
+    rules:
+      - alert: FlaskApplicationDown
+        expr: up{job="flask-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Flask Application Down"
+          description: "The Flask application has been down for more than 1 minute."
+
+      - alert: JenkinsDown
+        expr: up{job="jenkins"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Jenkins Down"
+          description: "Jenkins is not reachable for more than 1 minute."
