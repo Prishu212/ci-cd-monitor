@@ -1,0 +1,4 @@
+# app/requirements.txt
+
+flask
+prometheus_client
