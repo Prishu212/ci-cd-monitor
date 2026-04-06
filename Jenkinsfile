@@ -1,5 +1,3 @@
-// Jenkinsfile
-
 pipeline {
     agent any
 
@@ -17,6 +15,14 @@ pipeline {
             }
         }
 
+        stage('Check Files') {
+            steps {
+                sh 'pwd'
+                sh 'ls -la'
+                sh 'ls -la app || true'
+            }
+        }
+
         stage('Check Docker') {
             steps {
                 sh 'docker --version'
@@ -26,7 +32,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t $IMAGE_NAME -f ./app/Dockerfile ./app'
+                sh 'docker build -t $IMAGE_NAME -f app/Dockerfile app'
             }
         }
 
