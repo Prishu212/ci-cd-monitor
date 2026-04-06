@@ -6,12 +6,21 @@ pipeline {
     environment {
         IMAGE_NAME = 'flask-monitoring-app'
         CONTAINER_NAME = 'flask-app'
+        HOST_PORT = '5069'
+        CONTAINER_PORT = '5000'
     }
 
     stages {
         stage('Clone Repository') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('Check Docker') {
+            steps {
+                sh 'docker --version'
+                sh 'docker ps'
             }
         }
 
@@ -30,7 +39,14 @@ pipeline {
 
         stage('Run New Container') {
             steps {
-                sh 'docker run -d -p 5000:5000 --name $CONTAINER_NAME $IMAGE_NAME'
+                sh 'docker run -d -p $HOST_PORT:$CONTAINER_PORT --name $CONTAINER_NAME $IMAGE_NAME'
+            }
+        }
+
+        stage('Verify Container') {
+            steps {
+                sh 'docker ps'
+                sh 'docker logs $CONTAINER_NAME || true'
             }
         }
     }
@@ -42,6 +58,10 @@ pipeline {
 
         failure {
             echo 'Pipeline failed.'
+        }
+
+        always {
+            sh 'docker ps -a'
         }
     }
 }
